@@ -61,6 +61,16 @@ const renderProfile = (profile: User = user) => {
   );
 };
 
+function createDeferred<T>() {
+  let resolve!: (value: T) => void;
+
+  const promise = new Promise<T>((res) => {
+    resolve = res;
+  });
+
+  return { promise, resolve };
+}
+
 const originalViteEnv = import.meta.env.DEV;
 
 beforeEach(() => {
@@ -139,6 +149,48 @@ describe("Profile", () => {
       expect(
         screen.queryByRole("button", { name: "Promote to Admin (Dev)" }),
       ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("Data loading", () => {
+    it("should display a loading message while fetching user information", async () => {
+      const deferred = createDeferred<{ data: User }>();
+
+      vi.mocked(useRequireAuth).mockReturnValue({ user } as ReturnType<
+        typeof useRequireAuth
+      >);
+      vi.mocked(authService.getToken).mockReturnValue("fake-token");
+      vi.mocked(api.get).mockReturnValue(deferred.promise);
+
+      render(
+        <MemoryRouter>
+          <Profile />
+        </MemoryRouter>,
+      );
+
+      expect(await screen.findByText("Loading profile...")).toBeInTheDocument();
+    });
+
+    it("should hide the loading message after data has been loaded", async () => {
+      const deferred = createDeferred<{ data: User }>();
+
+      vi.mocked(useRequireAuth).mockReturnValue({ user } as ReturnType<
+        typeof useRequireAuth
+      >);
+      vi.mocked(authService.getToken).mockReturnValue("fake-token");
+      vi.mocked(api.get).mockReturnValue(deferred.promise);
+
+      render(
+        <MemoryRouter>
+          <Profile />
+        </MemoryRouter>,
+      );
+
+      deferred.resolve({ data: user });
+
+      expect(await screen.findByText("Geralt")).toBeInTheDocument();
+
+      expect(screen.queryByText("Loading profile...")).not.toBeInTheDocument();
     });
   });
 });
