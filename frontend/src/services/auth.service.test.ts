@@ -1,17 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { authService } from "./auth.service";
-import { User } from "../types";
 import api from "./api";
+import { geralt } from "../__tests__/fixtures/users";
 
-const user: User = {
-  id: 1,
-  email: "geralt@kaer-morhen.dev",
-  firstName: "Geralt",
-  lastName: "de Riv",
-  admin: false,
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
-};
+const user = { ...geralt };
 
 vi.mock("./api", () => ({
   default: {

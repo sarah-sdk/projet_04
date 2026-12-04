@@ -6,26 +6,11 @@ import { useRequireAuth } from "../hooks/useRequireAuth";
 import { authService } from "../services/auth.service";
 import Profile from "./Profile";
 import { User } from "../types";
+import { gandalf, geralt } from "../__tests__/fixtures/users";
 
-const user: User = {
-  id: 1,
-  email: "geralt@kaer-morhen.dev",
-  firstName: "Geralt",
-  lastName: "de Riv",
-  admin: false,
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
-};
+const user = { ...geralt };
 
-const admin: User = {
-  id: 2,
-  email: "gandalf@middle-earth.dev",
-  firstName: "Gandalf",
-  lastName: "le Gris",
-  admin: true,
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
-};
+const admin = { ...gandalf };
 
 vi.mock("../hooks/useRequireAuth", () => ({
   useRequireAuth: vi.fn(),
