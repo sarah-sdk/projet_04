@@ -19,6 +19,12 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "./src/setupTest.ts",
     coverage: {
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: [
+        "src/**/*.test.{ts,tsx}",
+        "src/**/*.spec.{ts,tsx}",
+        "src/**/*.d.ts",
+      ],
       thresholds: {
         statements: 80,
         branches: 80,
