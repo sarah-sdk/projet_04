@@ -193,4 +193,44 @@ describe("Profile", () => {
       expect(screen.queryByText("Loading profile...")).not.toBeInTheDocument();
     });
   });
+
+  describe("Error handling", () => {
+    it("should display an error message when the API request fails", async () => {
+      vi.mocked(useRequireAuth).mockReturnValue({ user } as ReturnType<
+        typeof useRequireAuth
+      >);
+      vi.mocked(authService.getToken).mockReturnValue("fake-token");
+      vi.mocked(api.get).mockRejectedValue(new Error("Network error"));
+
+      render(
+        <MemoryRouter>
+          <Profile />
+        </MemoryRouter>,
+      );
+
+      expect(
+        await screen.findByText("Failed to load user information"),
+      ).toBeInTheDocument();
+      expect(screen.queryByText(user.firstName)).not.toBeInTheDocument();
+    });
+
+    it("should display an error message when no user information is returned", async () => {
+      vi.mocked(useRequireAuth).mockReturnValue({ user } as ReturnType<
+        typeof useRequireAuth
+      >);
+      vi.mocked(authService.getToken).mockReturnValue("fake-token");
+      vi.mocked(api.get).mockResolvedValue({ data: null });
+
+      render(
+        <MemoryRouter>
+          <Profile />
+        </MemoryRouter>,
+      );
+
+      expect(
+        await screen.findByText("No user information was found."),
+      ).toBeInTheDocument();
+      expect(screen.queryByText(user.firstName)).not.toBeInTheDocument();
+    });
+  });
 });

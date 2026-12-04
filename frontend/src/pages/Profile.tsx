@@ -118,7 +118,12 @@ function Profile() {
   }
 
   if (error || !userInfo) {
-    return <ErrorMessage variant={"page"} error={error} />;
+    return (
+      <ErrorMessage
+        variant={"page"}
+        error={error || "No user information was found."}
+      />
+    );
   }
 
   return (
