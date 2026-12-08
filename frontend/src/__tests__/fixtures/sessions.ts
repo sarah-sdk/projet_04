@@ -19,7 +19,7 @@ export const newbieSession: Session = {
 };
 
 export const advandedSession: Session = {
-  id: 1,
+  id: 2,
   name: "Yoga avancé",
   date: new Date().toISOString(),
   description: "Séance intensive axée sur l'équilibre et la souplesse",
