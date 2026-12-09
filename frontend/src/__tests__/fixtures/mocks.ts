@@ -18,6 +18,7 @@ vi.mock("../../services/auth.service", () => ({
   authService: {
     getToken: vi.fn(),
     login: vi.fn(),
+    register: vi.fn(),
   },
 }));
 
@@ -31,6 +32,7 @@ export const mockPost = vi.mocked(api.post);
 
 export const mockGetToken = vi.mocked(authService.getToken);
 export const mockLogin = vi.mocked(authService.login);
+export const mockRegister = vi.mocked(authService.register);
 
 export const mockUseRequireAuth = vi.mocked(useRequireAuth);
 
