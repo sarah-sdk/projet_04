@@ -1,12 +1,15 @@
 import { ChangeEvent, SubmitEvent, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { authService } from "../services/auth.service";
 import { ApiErrorResponse, RegisterData } from "../types";
 import ErrorMessage from "../components/ErrorMessage";
 import axios from "axios";
+import { useAuth } from "../contexts/AuthContext";
 
 function Register() {
   const navigate = useNavigate();
+
+  const { register } = useAuth();
+
   const [formData, setFormData] = useState<RegisterData>({
     email: "",
     password: "",
@@ -29,7 +32,7 @@ function Register() {
     setLoading(true);
 
     try {
-      await authService.register(formData);
+      await register(formData);
       navigate("/sessions");
     } catch (err: unknown) {
       let errorMsg = "Registration failed";

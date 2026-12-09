@@ -1,12 +1,14 @@
 import { SubmitEvent, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { authService } from "../services/auth.service";
 import ErrorMessage from "../components/ErrorMessage";
 import axios from "axios";
 import { ApiErrorResponse } from "../types";
+import { useAuth } from "../contexts/AuthContext";
 
 function Login() {
   const navigate = useNavigate();
+
+  const { login } = useAuth();
 
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -19,7 +21,7 @@ function Login() {
     setLoading(true);
 
     try {
-      await authService.login({ email, password });
+      await login({ email, password });
       navigate("/sessions");
     } catch (err: unknown) {
       let errorMsg = "Login failed";
