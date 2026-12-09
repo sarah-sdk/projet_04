@@ -1,37 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import { authService } from "../../../services/auth.service";
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
-import Register from "../../../pages/Register";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { fillRegisterForm, formData } from "./helpers/mocks";
+import { renderRegister } from "./helpers/renderRegister";
 
 vi.mock("../../../services/auth.service", () => ({
   authService: {
     register: vi.fn(),
   },
 }));
-
-const renderRegister = () => {
-  render(
-    <MemoryRouter>
-      <Register />
-    </MemoryRouter>,
-  );
-};
-
-const formData = {
-  firstName: "Yennefer",
-  lastName: "de Vengerberg",
-  email: "yennefer@witcher.dev",
-  password: "myPassword123!",
-};
-
-const fillRegisterForm = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.type(screen.getByLabelText("First Name"), formData.firstName);
-  await user.type(screen.getByLabelText("Last Name"), formData.lastName);
-  await user.type(screen.getByLabelText("Email"), formData.email);
-  await user.type(screen.getByLabelText("Password"), formData.password);
-};
 
 describe("Submit", () => {
   it("should call the authServices.register with the form state", async () => {

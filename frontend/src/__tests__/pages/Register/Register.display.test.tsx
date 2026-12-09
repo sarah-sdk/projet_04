@@ -1,15 +1,6 @@
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import Register from "../../../pages/Register";
-
-const renderRegister = () => {
-  render(
-    <MemoryRouter>
-      <Register />
-    </MemoryRouter>,
-  );
-};
+import { renderRegister } from "./helpers/renderRegister";
 
 describe("Display", () => {
   it("should display the register page title", async () => {
