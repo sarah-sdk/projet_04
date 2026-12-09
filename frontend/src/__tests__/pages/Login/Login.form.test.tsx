@@ -1,16 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
-import Login from "../../../pages/Login";
-
-const renderLogin = () => {
-  render(
-    <MemoryRouter>
-      <Login />
-    </MemoryRouter>,
-  );
-};
+import { renderLogin } from "./helpers/renderLogin";
 
 describe("Form", () => {
   it("should update the email input value", async () => {

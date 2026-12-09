@@ -1,15 +1,6 @@
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import Login from "../../../pages/Login";
-
-const renderLogin = () => {
-  render(
-    <MemoryRouter>
-      <Login />
-    </MemoryRouter>,
-  );
-};
+import { renderLogin } from "./helpers/renderLogin";
 
 describe("Display", () => {
   it("should display the login page title", async () => {
