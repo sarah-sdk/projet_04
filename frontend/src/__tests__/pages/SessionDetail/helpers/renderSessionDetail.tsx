@@ -3,7 +3,7 @@ import { useRequireAuth } from "../../../../hooks/useRequireAuth";
 import {
   mockGet,
   mockGetToken,
-  mockUseRequiredAuth,
+  mockUseRequireAuth,
 } from "../../../fixtures/mocks";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import SessionDetail from "../../../../pages/SessionDetail";
@@ -15,7 +15,7 @@ export const renderSessionDetail = (
   user: User = regularUser,
 ) => {
   mockGetToken.mockReturnValue("fake-token");
-  mockUseRequiredAuth.mockReturnValue({
+  mockUseRequireAuth.mockReturnValue({
     user,
     isAuthenticated: true,
   } as ReturnType<typeof useRequireAuth>);

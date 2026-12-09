@@ -1,14 +1,12 @@
-import { geralt } from "./users";
+import { gandalf, geralt } from "./users";
 import { newbieSession } from "./sessions";
 
 export const regularUser = {
   ...geralt,
-  admin: false,
 };
 
 export const adminUser = {
-  ...geralt,
-  admin: true,
+  ...gandalf,
 };
 
 export const sessionWithoutParticipants = {

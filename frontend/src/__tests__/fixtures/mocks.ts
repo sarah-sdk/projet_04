@@ -27,7 +27,7 @@ export const mockPost = vi.mocked(api.post);
 
 export const mockGetToken = vi.mocked(authService.getToken);
 
-export const mockUseRequiredAuth = vi.mocked(useRequireAuth);
+export const mockUseRequireAuth = vi.mocked(useRequireAuth);
 
 export const confirmSpy = vi.spyOn(window, "confirm");
 
