@@ -2,6 +2,9 @@ import { vi } from "vitest";
 import { useRequireAuth } from "../../hooks/useRequireAuth";
 import api from "../../services/api";
 import { authService } from "../../services/auth.service";
+import userEvent from "@testing-library/user-event";
+import { screen } from "@testing-library/react";
+import { geralt } from "./users";
 
 vi.mock("../../services/api", () => ({
   default: {
@@ -14,6 +17,7 @@ vi.mock("../../services/api", () => ({
 vi.mock("../../services/auth.service", () => ({
   authService: {
     getToken: vi.fn(),
+    login: vi.fn(),
   },
 }));
 
@@ -26,6 +30,7 @@ export const mockDelete = vi.mocked(api.delete);
 export const mockPost = vi.mocked(api.post);
 
 export const mockGetToken = vi.mocked(authService.getToken);
+export const mockLogin = vi.mocked(authService.login);
 
 export const mockUseRequireAuth = vi.mocked(useRequireAuth);
 
@@ -35,4 +40,26 @@ export const headers = {
   headers: {
     Authorization: "Bearer fake-token",
   },
+};
+
+export const fillLoginForm = async (
+  user: ReturnType<typeof userEvent.setup>,
+  options?: {
+    email?: string;
+    password?: string;
+  },
+) => {
+  const values = {
+    email: "geralt@witcher.dev",
+    password: "myPassword123!",
+    ...options,
+  };
+
+  await user.type(screen.getByLabelText("Email"), values.email);
+  await user.type(screen.getByLabelText("Password"), values.password);
+};
+
+export const authResponse = {
+  ...geralt,
+  token: "fake-token",
 };
