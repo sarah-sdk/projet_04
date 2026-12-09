@@ -10,6 +10,7 @@ import SessionForm from "../../../../pages/SessionForm";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { newbieSession } from "../../../fixtures/sessions";
 import { User } from "../../../../types";
+import { triss, yennefer } from "../../../fixtures/teachers";
 
 export const renderSessionForm = (
   mode: "edit" | "create",
@@ -24,6 +25,8 @@ export const renderSessionForm = (
   if (mode === "edit") {
     mockGet.mockResolvedValue({ data: newbieSession });
   }
+
+  mockGet.mockResolvedValue({ data: [yennefer, triss] });
 
   render(
     <MemoryRouter
