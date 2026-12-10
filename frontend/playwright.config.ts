@@ -70,15 +70,24 @@ export default defineConfig({
     // },
   ],
 
-  webServer: {
-    command: "npm run dev -- --host 127.0.0.1",
-    url: "http://127.0.0.1:3000",
-    reuseExistingServer: !process.env.CI,
-    timeout: 30_000,
-    env: {
-      VITE_COVERAGE: "true",
+  webServer: [
+    {
+      command: "npm run dev:test",
+      cwd: "../backend",
+      url: "http://127.0.0.1:8081/api/health",
+      reuseExistingServer: false,
+      timeout: 30_000,
     },
-  },
+    {
+      command: "npm run dev -- --mode test --host 127.0.0.1",
+      url: "http://127.0.0.1:3000",
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+      env: {
+        VITE_COVERAGE: "true",
+      },
+    },
+  ],
 
   /* Run your local dev server before starting the tests */
   // webServer: {
